@@ -37,12 +37,12 @@ class Producto
     /**
      * @var Collection<int, Comentario>
      */
-    #[ORM\OneToMany(targetEntity: Comentario::class, mappedBy: 'producto')]
-    private Collection $comentario;
+    #[ORM\OneToMany(targetEntity: Comentario::class, mappedBy: 'producto', orphanRemoval: true)]
+    private Collection $comentarios;
 
     public function __construct()
     {
-        $this->comentario = new ArrayCollection();
+        $this->comentarios = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -125,24 +125,24 @@ class Producto
     /**
      * @return Collection<int, Comentario>
      */
-    public function getComentario(): Collection
+    public function getComentarios(): Collection
     {
-        return $this->comentario;
+        return $this->comentarios;
     }
 
-    public function addComentario(Comentario $comentario): static
+    public function addComentarios(Comentario $comentario): static
     {
-        if (!$this->comentario->contains($comentario)) {
-            $this->comentario->add($comentario);
+        if (!$this->comentarios->contains($comentario)) {
+            $this->comentarios->add($comentario);
             $comentario->setProducto($this);
         }
 
         return $this;
     }
 
-    public function removeComentario(Comentario $comentario): static
+    public function removeComentarios(Comentario $comentario): static
     {
-        if ($this->comentario->removeElement($comentario)) {
+        if ($this->comentarios->removeElement($comentario)) {
             // set the owning side to null (unless already changed)
             if ($comentario->getProducto() === $this) {
                 $comentario->setProducto(null);

@@ -1,0 +1,77 @@
+<div {{ attributes }} class="container mt-4">
+    <h2 class="mb-4">Tu Carrito de Compras <span class="badge bg-primary fs-6">Live</span></h2>
+
+    {% set cart = this.cartData %}
+
+    {% if cart.items|length > 0 %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="table-responsive bg-white p-3 rounded shadow-sm">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th class="text-center">Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart.items %}
+                                <tr>
+                                    <td class="fw-bold">{{ item.product.nombre }}</td>
+                                    <td>${{ item.product.precio|number_format(2, ',', '.') }}</td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm">
+                                            {# Acción Live para restar cantidad #}
+                                            <button type="button" 
+                                                    data-action="live#action" 
+                                                    data-action-name="remove(id={{ item.product.id }})" 
+                                                    class="btn btn-outline-secondary">-</button>
+                                            
+                                            <span class="btn btn-light disabled fw-bold">{{ item.quantity }}</span>
+                                            
+                                            {# Acción Live para sumar cantidad #}
+                                            <button type="button" 
+                                                    data-action="live#action" 
+                                                    data-action-name="add(id={{ item.product.id }})" 
+                                                    class="btn btn-outline-secondary">+</button>
+                                        </div>
+                                    </td>
+                                    <td>${{ item.subtotal|number_format(2, ',', '.') }}</td>
+                                    <td>
+                                        <button type="button" 
+                                                data-action="live#action" 
+                                                data-action-name="delete(id={{ item.product.id }})" 
+                                                class="text-danger btn p-0 border-0 bg-transparent">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bg-white p-4 rounded shadow-sm">
+                    <h4 class="mb-3">Resumen del Pedido</h4>
+                    <div class="d-flex justify-content-between mb-3 fs-5">
+                        <span>Total:</span>
+                        <span class="fw-bold text-success">${{ cart.total|number_format(2, ',', '.') }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success btn-lg">Iniciar Pago</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning text-center p-5">
+            <h4 class="alert-heading">¡Tu carrito está vacío!</h4>
+            <p>Explorá nuestra tienda para descubrir los mejores sabores de nuestra provincia.</p>
+        </div>
+    {% endif %}
+</div>

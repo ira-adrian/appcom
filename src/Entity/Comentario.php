@@ -14,7 +14,7 @@ class Comentario
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'comentario')]
+    #[ORM\ManyToOne(inversedBy: 'comentarios')]
     private ?Producto $producto = null;
 
     #[ORM\ManyToOne(inversedBy: 'comentarios')]

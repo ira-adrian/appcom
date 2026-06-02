@@ -1,5 +1,5 @@
 <div {{ attributes }} class="container mt-5">
-    <div class="row mb-5">
+<div class="row mb-5">
         <div class="col-md-6 mb-4">
             <img src="https://placehold.co/600x500?text={{ producto.nombre|url_encode }}" class="img-fluid rounded shadow-sm">
         </div>
@@ -9,13 +9,21 @@
             <h2 class="text-success fw-bold mb-4">${{ producto.precio|number_format(2, ',', '.') }}</h2>
             <p class="fs-5 text-muted mb-4">{{ producto.descripcion }}</p>
 
-            {# Botón de añadir al carrito conectado al componente global del carrito #}
+            {# Nuevo botón conectado a la acción interna del componente #}
             <button type="button" 
                     data-action="live#action" 
-                    data-action-name="document->Cart#add(id={{ producto.id }})" 
+                    data-live-action-param="agregarAlCarrito" 
                     class="btn btn-primary btn-lg w-100 py-3">
                 <i class="fas fa-shopping-cart me-2"></i> Agregar al Carrito (Live)
             </button>
+
+            {# Mensaje reactivo que aparece de inmediato al guardar en sesión #}
+            {% if this.agregado %}
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    <i class="fas fa-check-circle me-2"></i> ¡Agregado con éxito! 
+                    <a href="{{ path('app_cart_index') }}" class="alert-link text-decoration-underline">Ir al carrito</a>
+                </div>
+            {% endif %}
         </div>
     </div>
 
@@ -52,7 +60,7 @@
                 
                 {% if app.user %}
                     {# data-action="live#action:prevent" intercepta el submit clásico #}
-                    <form data-action="live#action:prevent" data-action-name="saveReview" method="post">
+                    <form data-action="live#action:prevent" data-action-name="saveComentario" method="post">
                         
                         {# Si usas un FormType mapeado en el componente, se renderiza con ComponentView #}
                         <div class="mb-3">

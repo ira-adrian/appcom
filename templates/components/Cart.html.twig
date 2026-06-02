@@ -27,7 +27,7 @@
                                             {# Acción Live para restar cantidad #}
                                             <button type="button" 
                                                     data-action="live#action" 
-                                                    data-action-name="remove(id={{ item.product.id }})" 
+                                                    data-live-action-param="remove(id={{ item.product.id }})" 
                                                     class="btn btn-outline-secondary">-</button>
                                             
                                             <span class="btn btn-light disabled fw-bold">{{ item.quantity }}</span>
@@ -35,7 +35,7 @@
                                             {# Acción Live para sumar cantidad #}
                                             <button type="button" 
                                                     data-action="live#action" 
-                                                    data-action-name="add(id={{ item.product.id }})" 
+                                                    data-live-action-param="add(id={{ item.product.id }})" 
                                                     class="btn btn-outline-secondary">+</button>
                                         </div>
                                     </td>
@@ -43,7 +43,7 @@
                                     <td>
                                         <button type="button" 
                                                 data-action="live#action" 
-                                                data-action-name="delete(id={{ item.product.id }})" 
+                                                data-live-action-param="delete(id={{ item.product.id }})" 
                                                 class="text-danger btn p-0 border-0 bg-transparent">
                                             <i class="fas fa-trash"></i>
                                         </button>

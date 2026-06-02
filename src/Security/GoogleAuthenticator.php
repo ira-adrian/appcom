@@ -81,7 +81,7 @@ class GoogleAuthenticator extends OAuth2Authenticator
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
         // Redirigimos al usuario a la página de inicio o donde prefieras
-        return new \Symfony\Component\HttpFoundation\RedirectResponse('/');
+        return new \Symfony\Component\HttpFoundation\RedirectResponse('/appcom/public/inicio');
     }
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response

@@ -9,7 +9,7 @@ class CartService
 {
     public function __construct(
         private RequestStack $requestStack,
-        private ProductoRepository $productRepository
+        private ProductoRepository $productoRepository
     ) {}
 
     public function add(int $id): void
@@ -62,7 +62,7 @@ class CartService
         $totalPrice = 0;
 
         foreach ($cart as $id => $quantity) {
-            $product = $this->productRepository->find($id);
+            $product = $this->productoRepository->find($id);
             if (!$product) {
                 continue;
             }

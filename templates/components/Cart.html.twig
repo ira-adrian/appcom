@@ -24,29 +24,34 @@
                                     <td>${{ item.product.precio|number_format(2, ',', '.') }}</td>
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm">
-                                            {# Acción Live para restar cantidad #}
+                                            {# 1. BOTÓN DE RESTAR CANTIDAD #}
                                             <button type="button" 
                                                     data-action="live#action" 
-                                                    data-live-action-param="remove(id={{ item.product.id }})" 
+                                                    data-live-action-param="remove"
+                                                    data-live-id-param="{{ item.product.id }}" 
                                                     class="btn btn-outline-secondary">-</button>
-                                            
+
+                                            {# Indicador de cantidad #}
                                             <span class="btn btn-light disabled fw-bold">{{ item.quantity }}</span>
-                                            
-                                            {# Acción Live para sumar cantidad #}
+
+                                            {# 2. BOTÓN DE SUMAR CANTIDAD #}
                                             <button type="button" 
                                                     data-action="live#action" 
-                                                    data-live-action-param="add(id={{ item.product.id }})" 
+                                                    data-live-action-param="add"
+                                                    data-live-id-param="{{ item.product.id }}" 
                                                     class="btn btn-outline-secondary">+</button>
                                         </div>
                                     </td>
                                     <td>${{ item.subtotal|number_format(2, ',', '.') }}</td>
                                     <td>
-                                        <button type="button" 
-                                                data-action="live#action" 
-                                                data-live-action-param="delete(id={{ item.product.id }})" 
-                                                class="text-danger btn p-0 border-0 bg-transparent">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
+                                            {# 3. BOTÓN DE ELIMINAR ITEM COMPLETAMENTE #}
+                                            <button type="button" 
+                                                    data-action="live#action" 
+                                                    data-live-action-param="delete"
+                                                    data-live-id-param="{{ item.product.id }}" 
+                                                    class="text-danger btn p-0 border-0 bg-transparent">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
                                     </td>
                                 </tr>
                             {% endfor %}
